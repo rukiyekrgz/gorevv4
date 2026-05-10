@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soru 2</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#030712;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px;
+}
+
+.container{
+    width:1000px;
+    padding:40px;
+    border-radius:30px;
+
+    background:rgba(5,10,30,0.95);
+
+    border:2px solid #2563ff;
+
+    box-shadow:
+    0 0 15px #2563ff,
+    0 0 35px #2563ff,
+    inset 0 0 15px rgba(37,99,255,0.4);
+}
+
+.title{
+    text-align:center;
+    color:white;
+    font-size:40px;
+    margin-bottom:30px;
+
+    text-shadow:
+    0 0 10px #2563ff,
+    0 0 30px #2563ff;
+}
+
+p{
+    color:white;
+    font-size:22px;
+    margin-bottom:20px;
+
+    text-shadow:0 0 10px #2563ff;
+}
+
+.inputs{
+    text-align:center;
+}
+
+input{
+    width:75px;
+    padding:15px;
+    margin:8px;
+
+    border:none;
+    outline:none;
+
+    border-radius:15px;
+
+    background:#081120;
+
+    color:white;
+
+    font-size:22px;
+    text-align:center;
+
+    border:2px solid #2563ff;
+
+    box-shadow:
+    0 0 10px rgba(37,99,255,0.8);
+
+    transition:0.3s;
+}
+
+input:focus{
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 15px #2563ff,
+    0 0 35px #2563ff;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:25px;
+}
+
+button{
+    padding:16px 35px;
+    margin:10px;
+
+    border:none;
+    border-radius:15px;
+
+    cursor:pointer;
+
+    background:#081120;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    border:2px solid #2563ff;
+
+    box-shadow:
+    0 0 10px #2563ff,
+    inset 0 0 10px rgba(37,99,255,0.5);
+
+    transition:0.3s;
+}
+
+button:hover:not(:disabled){
+
+    transform:scale(1.07);
+
+    box-shadow:
+    0 0 20px #2563ff,
+    0 0 45px #2563ff;
+}
+
+button:disabled{
+    opacity:0.4;
+    cursor:not-allowed;
+}
+
+hr{
+    margin:30px 0;
+    border:none;
+    height:2px;
+    background:#2563ff;
+
+    box-shadow:
+    0 0 10px #2563ff;
+}
+
+#mesaj,
+#bilinenSayilar,
+#bilinenAdet{
+    margin-top:20px;
+
+    color:white;
+
+    font-size:24px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 10px #2563ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        Sayısal Loto Oyunu
+    </div>
+
+    <p>
+        Aşağıdaki inputlara tahminlerinizi giriniz;
+    </p>
+
+    <div class="inputs">
+
+        <input type="number" class="tahmin">
+        <input type="number" class="tahmin">
+        <input type="number" class="tahmin">
+        <input type="number" class="tahmin">
+        <input type="number" class="tahmin">
+        <input type="number" class="tahmin">
+
+    </div>
+
+    <div class="buttons">
+
+        <button id="tahminBtn">
+            TAHMİN GİR
+        </button>
+
+    </div>
+
+    <p id="mesaj"></p>
+
+    <hr>
+
+    <div class="buttons">
+
+        <button id="kuraBtn" disabled>
+            KURAYI ÇEK
+        </button>
+
+    </div>
+
+    <p>Loto Sayıları</p>
+
+    <div class="inputs">
+
+        <input type="text" class="loto" disabled>
+        <input type="text" class="loto" disabled>
+        <input type="text" class="loto" disabled>
+        <input type="text" class="loto" disabled>
+        <input type="text" class="loto" disabled>
+        <input type="text" class="loto" disabled>
+
+    </div>
+
+    <p id="bilinenSayilar"></p>
+    <p id="bilinenAdet"></p>
+
+</div>
+
+<script>
+
+const tahminler = document.querySelectorAll(".tahmin");
+const lotolar = document.querySelectorAll(".loto");
+
+const tahminBtn = document.getElementById("tahminBtn");
+const kuraBtn = document.getElementById("kuraBtn");
+
+const mesaj = document.getElementById("mesaj");
+const bilinenSayilar = document.getElementById("bilinenSayilar");
+const bilinenAdet = document.getElementById("bilinenAdet");
+
+tahminler.forEach((input,index)=>{
+
+    input.addEventListener("change",function(){
+
+        let sayi = Number(input.value);
+
+        if(sayi < 1 || sayi > 49){
+
+            alert("1-49 arasında sayı giriniz");
+
+            input.value = "";
+
+            return;
+        }
+
+        for(let i=0; i<index; i++){
+
+            if(tahminler[i].value === input.value){
+
+                alert("Aynı tahmin bir kez girilebilir");
+
+                input.value = "";
+
+                return;
+            }
+        }
+    });
+});
+
+tahminBtn.onclick = function(){
+
+    let dizi = [];
+
+    for(let i=0; i<tahminler.length; i++){
+
+        let sayi = Number(tahminler[i].value);
+
+        if(tahminler[i].value === ""){
+
+            alert("Tüm tahminleri giriniz");
+
+            return;
+        }
+
+        dizi.push(sayi);
+    }
+
+    dizi.sort((a,b)=>a-b);
+
+    for(let i=0; i<tahminler.length; i++){
+
+        tahminler[i].value = dizi[i];
+
+        tahminler[i].disabled = true;
+    }
+
+    mesaj.textContent = "Tahminler girildi";
+
+    tahminBtn.disabled = true;
+    kuraBtn.disabled = false;
+}
+
+kuraBtn.onclick = function(){
+
+    let lotoSayilari = [];
+
+    while(lotoSayilari.length < 6){
+
+        let rastgele =
+        Math.floor(Math.random()*49)+1;
+
+        if(!lotoSayilari.includes(rastgele)){
+
+            lotoSayilari.push(rastgele);
+        }
+    }
+
+    lotoSayilari.sort((a,b)=>a-b);
+
+    for(let i=0; i<lotolar.length; i++){
+
+        lotolar[i].value = lotoSayilari[i];
+    }
+
+    let tahminDizisi = [];
+
+    tahminler.forEach(input=>{
+
+        tahminDizisi.push(Number(input.value));
+    });
+
+    let bilinenler =
+    tahminDizisi.filter(sayi =>
+    lotoSayilari.includes(sayi));
+
+    bilinenSayilar.textContent =
+    "Bilinen Sayılar: " + bilinenler.join(" ");
+
+    bilinenAdet.textContent =
+    bilinenler.length + " adet sayı bildiniz.";
+}
+
+</script>
+
+</body>
+</html>
